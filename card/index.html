@@ -480,6 +480,164 @@
     .direct-lines a { color: var(--text-soft); }
     .direct-lines a:hover { color: var(--link); text-decoration: underline; }
 
+    /* ---------- Printable Business Card Showcase & Downloads ---------- */
+    .bcard-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px;
+      border-radius: 16px;
+      background: var(--card-elev);
+      border: 1px solid var(--card-border);
+    }
+    .bcard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bcard-head strong {
+      font-size: .83rem;
+      color: var(--text);
+    }
+    .bcard-tabs {
+      display: inline-flex;
+      background: var(--chip);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .bcard-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: .71rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 28px;
+    }
+    .bcard-tab.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+    .bcard-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bcard-face {
+      width: 100%;
+      aspect-ratio: 3.5 / 2;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .42);
+      border: 1px solid #20304a;
+      background: #070b12;
+    }
+    .bcard-face[hidden] { display: none; }
+    .bcard-face svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .bcard-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .bcard-btn {
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--card-border);
+      background: var(--chip);
+      color: var(--text);
+      font-size: .76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      transition: background .2s, border-color .2s, color .2s, filter .2s;
+    }
+    .bcard-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .bcard-btn:hover, .bcard-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--link);
+      outline: none;
+    }
+    .bcard-btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .bcard-btn-primary:hover, .bcard-btn-primary:focus-visible {
+      color: var(--accent-text);
+      filter: brightness(1.08);
+    }
+    .bcard-btn-wide {
+      grid-column: span 2;
+    }
+    .bcard-caption {
+      font-size: .7rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .print-sheet-header { display: none; }
+
+    @media print {
+      @page { margin: 12mm; }
+      body {
+        background: #ffffff !important;
+        color: #0a1220 !important;
+        padding: 0 !important;
+        min-height: auto !important;
+      }
+      .topbar, .profile, .bio, .cta-row, .quick-actions, .sec-label,
+      .link-stack, .socials, .qr-card, .direct-lines, .foot-note,
+      .bcard-head, .bcard-actions, .bcard-caption, dialog {
+        display: none !important;
+      }
+      .shell, .card, .bcard-box {
+        max-width: none !important;
+        width: auto !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-sheet-header {
+        display: block !important;
+        margin-bottom: 10pt;
+        font-size: 10pt;
+        color: #0a1220;
+      }
+      .bcard-stage {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 14pt !important;
+      }
+      .bcard-face, .bcard-face[hidden] {
+        display: block !important;
+        width: 3.5in !important;
+        height: 2in !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        border: 0.5pt dashed #94a3b8 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        page-break-inside: avoid;
+      }
+    }
+
     .foot-note {
       text-align: center;
       font-size: .74rem;
@@ -666,6 +824,154 @@
         </a>
       </div>
 
+      <!-- Printable Business Card Preview & Download (PNG / PDF / Print) -->
+      <section class="bcard-box" aria-label="Printable Business Card">
+        <div class="print-sheet-header">
+          <strong>Nzung'a Samuel Sila — Printable Business Card (3.5 in &times; 2.0 in / 88.9 mm &times; 50.8 mm)</strong>
+        </div>
+        <div class="bcard-head">
+          <strong>Printable Business Card</strong>
+          <div class="bcard-tabs" role="tablist" aria-label="Card side view">
+            <button class="bcard-tab active" type="button" role="tab" aria-selected="true" data-side="front">Front</button>
+            <button class="bcard-tab" type="button" role="tab" aria-selected="false" data-side="back">Back</button>
+            <button class="bcard-tab" type="button" role="tab" aria-selected="false" data-side="both">Both</button>
+          </div>
+        </div>
+
+        <div class="bcard-stage">
+          <!-- FRONT CARD (3.5 : 2 ratio = 700 x 400) -->
+          <div class="bcard-face" id="bcard-front">
+            <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Business Card Front — Nzung'a Samuel Sila">
+              <defs>
+                <linearGradient id="bcf-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#070b12"/>
+                  <stop offset="62%" stop-color="#0b1320"/>
+                  <stop offset="100%" stop-color="#101d33"/>
+                </linearGradient>
+                <radialGradient id="bcf-glow" cx="82%" cy="28%" r="48%">
+                  <stop offset="0%" stop-color="#2b8cff" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="#2b8cff" stop-opacity="0"/>
+                </radialGradient>
+                <clipPath id="bcf-logo-clip"><circle cx="69" cy="54" r="25"/></clipPath>
+                <clipPath id="bcf-photo-clip"><rect x="522" y="34" width="134" height="162" rx="20"/></clipPath>
+              </defs>
+              <rect width="700" height="400" fill="url(#bcf-bg)"/>
+              <rect width="700" height="400" fill="url(#bcf-glow)"/>
+              <rect x="0" y="0" width="14" height="400" fill="#2b8cff"/>
+              <rect x="14" y="0" width="686" height="4" fill="#182b49"/>
+
+              <!-- Top-left Brand -->
+              <circle cx="69" cy="54" r="26.5" fill="#2b8cff"/>
+              <image href="../monte-logo.jpg" x="44" y="29" width="50" height="50" preserveAspectRatio="xMidYMid slice" clip-path="url(#bcf-logo-clip)"/>
+              <text x="108" y="51" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="22" font-weight="800" letter-spacing="1.2" fill="#f2f6fc">SAM<tspan fill="#2b8cff">.</tspan>PORTFOLIO</text>
+              <text x="108" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="600" fill="#8693a8">B.Sc. Food Science &amp; Technology (UoN)</text>
+
+              <!-- Right Portrait Photo -->
+              <rect x="518" y="30" width="142" height="170" rx="23" fill="#2b8cff"/>
+              <rect x="522" y="34" width="134" height="162" rx="20" fill="#0b1830"/>
+              <text x="589" y="126" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="38" font-weight="800" fill="#ffffff">NS</text>
+              <image href="../passport-hd.jpg" x="522" y="34" width="134" height="172" preserveAspectRatio="xMidYMin slice" clip-path="url(#bcf-photo-clip)"/>
+
+              <!-- Name & Role -->
+              <text x="44" y="142" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="34" font-weight="800" letter-spacing="0.6" fill="#f2f6fc">NZUNG'A SAMUEL SILA</text>
+              <text x="44" y="172" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="19" font-weight="700" fill="#5aaaff">Food Scientist &amp; Technologist</text>
+              <text x="44" y="197" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="600" fill="#b4bfd0">Web Developer &amp; Data Analysis</text>
+
+              <!-- Divider -->
+              <line x1="44" y1="224" x2="656" y2="224" stroke="#1e2c42" stroke-width="2"/>
+
+              <!-- Contact Rows -->
+              <text x="44" y="258" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="800" letter-spacing="0.8" fill="#2b8cff">TEL / WA</text>
+              <text x="152" y="258" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18.5" font-weight="600" fill="#f2f6fc">+254 114 583 373  &middot;  0108 726 411</text>
+
+              <text x="44" y="291" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="800" letter-spacing="0.8" fill="#2b8cff">EMAIL</text>
+              <text x="152" y="291" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18.5" font-weight="600" fill="#f2f6fc">nzungasamuel@gmail.com</text>
+
+              <text x="44" y="324" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="800" letter-spacing="0.8" fill="#2b8cff">WEB</text>
+              <text x="152" y="324" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="600" fill="#5aaaff">monte-gg.github.io/SAM-PORTFOLIO</text>
+
+              <text x="44" y="357" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="800" letter-spacing="0.8" fill="#2b8cff">LOCATION</text>
+              <text x="152" y="357" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="500" fill="#b4bfd0">Thika, Kiambu County, Kenya</text>
+            </svg>
+          </div>
+
+          <!-- BACK CARD (3.5 : 2 ratio = 700 x 400) -->
+          <div class="bcard-face" id="bcard-back" hidden>
+            <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Business Card Back — QR Code and Platforms">
+              <defs>
+                <linearGradient id="bcb-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#080d17"/>
+                  <stop offset="100%" stop-color="#0d1728"/>
+                </linearGradient>
+              </defs>
+              <rect width="700" height="400" fill="url(#bcb-bg)"/>
+              <rect x="428" y="0" width="272" height="400" fill="#0f1b30"/>
+              <rect x="0" y="390" width="700" height="10" fill="#2b8cff"/>
+
+              <!-- Core Expertise -->
+              <text x="40" y="54" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="16.5" font-weight="800" letter-spacing="1.2" fill="#5aaaff">CORE EXPERTISE</text>
+
+              <rect x="40" y="76" width="8" height="8" rx="2" fill="#2b8cff"/>
+              <text x="58" y="86" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="17" font-weight="600" fill="#e6edf8">Food Quality Control &amp; Safety (100%)</text>
+
+              <rect x="40" y="106" width="8" height="8" rx="2" fill="#2b8cff"/>
+              <text x="58" y="116" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="17" font-weight="600" fill="#e6edf8">Food Analysis &amp; Product Formulation</text>
+
+              <rect x="40" y="136" width="8" height="8" rx="2" fill="#2b8cff"/>
+              <text x="58" y="146" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="17" font-weight="600" fill="#e6edf8">CIP Sanitation &amp; Process Monitoring</text>
+
+              <rect x="40" y="166" width="8" height="8" rx="2" fill="#2b8cff"/>
+              <text x="58" y="176" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="17" font-weight="600" fill="#e6edf8">Full-Stack Web Apps &amp; Data Analysis</text>
+
+              <line x1="40" y1="204" x2="400" y2="204" stroke="#1e2d47" stroke-width="2"/>
+
+              <!-- Featured Live Web Platforms -->
+              <text x="40" y="234" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="800" letter-spacing="1.1" fill="#5aaaff">FEATURED PLATFORMS</text>
+
+              <text x="40" y="264" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="17.5" font-weight="700" fill="#f2f6fc">Kitui Farm Marketplace</text>
+              <text x="40" y="285" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="500" fill="#8ea8cc">monte-gg.github.io/kitui-farm</text>
+
+              <text x="40" y="317" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="17.5" font-weight="700" fill="#f2f6fc">Monte Events &amp; Room Wallet</text>
+              <text x="40" y="338" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="500" fill="#8ea8cc">monte-gg.github.io/monte-events</text>
+
+              <text x="40" y="369" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="600" fill="#8693a8">GitHub: @Monte-gg  &middot;  IG: @254_monte</text>
+
+              <!-- QR Badge on Right -->
+              <rect x="459" y="50" width="210" height="210" rx="18" fill="#ffffff"/>
+              <svg x="465" y="56" width="198" height="198" viewBox="0 0 41 41" shape-rendering="crispEdges">
+                <rect width="41" height="41" fill="#ffffff"/>
+                <path id="qr-master-path" fill="#05070b" d="M4 4h7v1h-7zM12 4h2v1h-2zM15 4h3v1h-3zM19 4h3v1h-3zM23 4h3v1h-3zM27 4h2v1h-2zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM16 5h2v1h-2zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM15 6h1v1h-1zM20 6h2v1h-2zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h5v1h-5zM18 7h3v1h-3zM23 7h2v1h-2zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM15 8h1v1h-1zM17 8h2v1h-2zM21 8h1v1h-1zM24 8h2v1h-2zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h5v1h-5zM22 9h3v1h-3zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h5v1h-5zM21 11h2v1h-2zM24 11h1v1h-1zM26 11h1v1h-1zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h3v1h-3zM13 12h2v1h-2zM20 12h4v1h-4zM25 12h1v1h-1zM30 12h1v1h-1zM33 12h1v1h-1zM35 12h2v1h-2zM5 13h5v1h-5zM11 13h2v1h-2zM16 13h1v1h-1zM19 13h2v1h-2zM22 13h3v1h-3zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h3v1h-3zM4 14h2v1h-2zM8 14h1v1h-1zM10 14h2v1h-2zM13 14h3v1h-3zM18 14h1v1h-1zM20 14h2v1h-2zM24 14h4v1h-4zM31 14h3v1h-3zM35 14h2v1h-2zM4 15h1v1h-1zM7 15h3v1h-3zM11 15h2v1h-2zM14 15h2v1h-2zM17 15h4v1h-4zM22 15h3v1h-3zM28 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM36 15h1v1h-1zM4 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h2v1h-2zM19 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM33 16h1v1h-1zM35 16h2v1h-2zM5 17h2v1h-2zM8 17h1v1h-1zM14 17h4v1h-4zM20 17h3v1h-3zM28 17h1v1h-1zM30 17h2v1h-2zM33 17h1v1h-1zM35 17h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h5v1h-5zM16 18h1v1h-1zM19 18h3v1h-3zM25 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM34 18h1v1h-1zM5 19h2v1h-2zM9 19h1v1h-1zM13 19h1v1h-1zM15 19h2v1h-2zM20 19h1v1h-1zM22 19h5v1h-5zM28 19h3v1h-3zM32 19h3v1h-3zM5 20h3v1h-3zM9 20h4v1h-4zM14 20h1v1h-1zM16 20h2v1h-2zM19 20h2v1h-2zM23 20h1v1h-1zM25 20h6v1h-6zM32 20h1v1h-1zM9 21h1v1h-1zM15 21h2v1h-2zM18 21h1v1h-1zM21 21h1v1h-1zM24 21h7v1h-7zM32 21h2v1h-2zM35 21h1v1h-1zM5 22h2v1h-2zM10 22h1v1h-1zM12 22h10v1h-10zM24 22h1v1h-1zM26 22h1v1h-1zM28 22h5v1h-5zM34 22h2v1h-2zM4 23h2v1h-2zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM17 23h4v1h-4zM24 23h2v1h-2zM28 23h2v1h-2zM32 23h1v1h-1zM36 23h1v1h-1zM4 24h2v1h-2zM7 24h2v1h-2zM10 24h1v1h-1zM12 24h2v1h-2zM16 24h1v1h-1zM18 24h2v1h-2zM22 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM32 24h4v1h-4zM4 25h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM13 25h1v1h-1zM18 25h2v1h-2zM21 25h2v1h-2zM25 25h1v1h-1zM27 25h1v1h-1zM30 25h1v1h-1zM33 25h2v1h-2zM36 25h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h3v1h-3zM14 26h2v1h-2zM17 26h2v1h-2zM20 26h1v1h-1zM22 26h1v1h-1zM25 26h5v1h-5zM31 26h3v1h-3zM35 26h2v1h-2zM5 27h2v1h-2zM8 27h2v1h-2zM12 27h1v1h-1zM15 27h4v1h-4zM20 27h1v1h-1zM23 27h1v1h-1zM27 27h1v1h-1zM31 27h1v1h-1zM33 27h1v1h-1zM35 27h2v1h-2zM4 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h2v1h-2zM18 28h2v1h-2zM21 28h1v1h-1zM28 28h5v1h-5zM34 28h3v1h-3zM12 29h1v1h-1zM14 29h2v1h-2zM18 29h2v1h-2zM21 29h1v1h-1zM23 29h1v1h-1zM27 29h2v1h-2zM32 29h2v1h-2zM35 29h2v1h-2zM4 30h7v1h-7zM12 30h1v1h-1zM14 30h1v1h-1zM17 30h2v1h-2zM23 30h2v1h-2zM26 30h3v1h-3zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM16 31h2v1h-2zM20 31h1v1h-1zM23 31h6v1h-6zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM13 32h2v1h-2zM16 32h2v1h-2zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM27 32h6v1h-6zM34 32h2v1h-2zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM14 33h3v1h-3zM18 33h1v1h-1zM21 33h5v1h-5zM27 33h2v1h-2zM31 33h1v1h-1zM33 33h1v1h-1zM35 33h2v1h-2zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h1v1h-1zM16 34h1v1h-1zM18 34h1v1h-1zM22 34h2v1h-2zM26 34h2v1h-2zM30 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h2v1h-2zM16 35h1v1h-1zM19 35h5v1h-5zM27 35h3v1h-3zM31 35h2v1h-2zM36 35h1v1h-1zM4 36h7v1h-7zM12 36h11v1h-11zM25 36h1v1h-1zM27 36h1v1h-1zM30 36h1v1h-1zM32 36h1v1h-1z"/>
+              </svg>
+              <text x="564" y="294" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="16.5" font-weight="800" letter-spacing="0.6" fill="#f2f6fc">SCAN DIGITAL CARD</text>
+              <text x="564" y="319" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#5aaaff">monte-gg.github.io/</text>
+              <text x="564" y="338" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#5aaaff">SAM-PORTFOLIO/card/</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="bcard-actions">
+          <button class="bcard-btn bcard-btn-primary" id="dl-png-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+            </svg>
+            <span id="dl-png-label">Download Image (.png)</span>
+          </button>
+          <a class="bcard-btn" href="nzunga-samuel-sila-business-card.pdf" download="Nzunga-Samuel-Sila-Business-Card.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9.5 15.5 12 18l2.5-2.5"/>
+            </svg>
+            <span>Download PDF (.pdf)</span>
+          </a>
+          <button class="bcard-btn bcard-btn-wide" id="print-card-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            <span>Print Card (3.5&Prime; &times; 2.0&Prime; Front &amp; Back)</span>
+          </button>
+        </div>
+        <p class="bcard-caption">Standard 3.5&Prime; &times; 2.0&Prime; (88.9 &times; 50.8 mm) high-resolution Front &amp; Back card</p>
+      </section>
+
       <!-- QR Code for monte-gg.github.io/SAM-PORTFOLIO/card/ -->
       <section class="qr-card" aria-label="QR code to share this digital card">
         <button class="qr-box" id="qr-thumb" type="button" aria-label="Tap to enlarge QR code" title="Tap to enlarge QR code">
@@ -771,6 +1077,318 @@
       document.getElementById("enlarge-qr").addEventListener("click", openQr);
       document.getElementById("qr-close").addEventListener("click", function () { modal.close(); });
       modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
+
+      // 4. Printable Business Card tabs (Front / Back / Both)
+      const frontEl = document.getElementById("bcard-front");
+      const backEl = document.getElementById("bcard-back");
+      const tabs = document.querySelectorAll(".bcard-tab");
+      let activeSide = "front";
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          activeSide = tab.dataset.side;
+          tabs.forEach(function (t) {
+            const on = t === tab;
+            t.classList.toggle("active", on);
+            t.setAttribute("aria-selected", String(on));
+          });
+          frontEl.hidden = activeSide === "back";
+          backEl.hidden = activeSide === "front";
+        });
+      });
+
+      // 5. Print Card (3.5" x 2.0" Front & Back)
+      document.getElementById("print-card-btn").addEventListener("click", function () {
+        window.print();
+      });
+
+      // 6. High-Resolution PNG Business Card Generator (Front & Back 400 DPI Sheet)
+      function loadImg(src) {
+        return new Promise(function (resolve) {
+          const img = new Image();
+          img.onload = function () { resolve(img); };
+          img.onerror = function () { resolve(null); };
+          img.src = src;
+        });
+      }
+
+      function rrect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function drawFrontCanvas(ctx, ox, oy, scale, logoImg, photoImg) {
+        ctx.save();
+        ctx.translate(ox, oy);
+        ctx.scale(scale, scale); // base coords 700 x 400
+
+        rrect(ctx, 0, 0, 700, 400, 22);
+        ctx.clip();
+
+        const bg = ctx.createLinearGradient(0, 0, 700, 400);
+        bg.addColorStop(0, "#070b12");
+        bg.addColorStop(0.62, "#0b1320");
+        bg.addColorStop(1, "#101d33");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 700, 400);
+
+        const glow = ctx.createRadialGradient(574, 112, 10, 574, 112, 320);
+        glow.addColorStop(0, "rgba(43, 140, 255, 0.24)");
+        glow.addColorStop(1, "rgba(43, 140, 255, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 700, 400);
+
+        ctx.fillStyle = "#2b8cff";
+        ctx.fillRect(0, 0, 14, 400);
+        ctx.fillStyle = "#182b49";
+        ctx.fillRect(14, 0, 686, 4);
+
+        // Logo circle
+        ctx.fillStyle = "#2b8cff";
+        ctx.beginPath();
+        ctx.arc(69, 54, 26.5, 0, Math.PI * 2);
+        ctx.fill();
+        if (logoImg) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(69, 54, 25, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(logoImg, 44, 29, 50, 50);
+          ctx.restore();
+        }
+
+        const font = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+        ctx.font = "800 22px " + font;
+        ctx.fillStyle = "#f2f6fc";
+        ctx.fillText("SAM", 108, 51);
+        const wSam = ctx.measureText("SAM").width;
+        ctx.fillStyle = "#2b8cff";
+        ctx.fillText(".", 108 + wSam + 1, 51);
+        const wDot = ctx.measureText(".").width;
+        ctx.fillStyle = "#f2f6fc";
+        ctx.fillText("PORTFOLIO", 108 + wSam + wDot + 2, 51);
+
+        ctx.font = "600 15.5px " + font;
+        ctx.fillStyle = "#8693a8";
+        ctx.fillText("B.Sc. Food Science & Technology (UoN)", 108, 72);
+
+        // Portrait photo frame
+        ctx.fillStyle = "#2b8cff";
+        rrect(ctx, 518, 30, 142, 170, 23);
+        ctx.fill();
+        ctx.fillStyle = "#0b1830";
+        rrect(ctx, 522, 34, 134, 162, 20);
+        ctx.fill();
+        if (photoImg) {
+          ctx.save();
+          rrect(ctx, 522, 34, 134, 162, 20);
+          ctx.clip();
+          const ph = 134 * (photoImg.naturalHeight / photoImg.naturalWidth);
+          ctx.drawImage(photoImg, 522, 34, 134, ph);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 38px " + font;
+          ctx.textAlign = "center";
+          ctx.fillText("NS", 589, 126);
+          ctx.textAlign = "start";
+        }
+
+        // Name & role
+        ctx.fillStyle = "#f2f6fc";
+        ctx.font = "800 34px " + font;
+        ctx.fillText("NZUNG'A SAMUEL SILA", 44, 142);
+        ctx.fillStyle = "#5aaaff";
+        ctx.font = "700 19px " + font;
+        ctx.fillText("Food Scientist & Technologist", 44, 172);
+        ctx.fillStyle = "#b4bfd0";
+        ctx.font = "600 18px " + font;
+        ctx.fillText("Web Developer & Data Analysis", 44, 197);
+
+        ctx.strokeStyle = "#1e2c42";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(44, 224);
+        ctx.lineTo(656, 224);
+        ctx.stroke();
+
+        // Contact details
+        const rows = [
+          ["TEL / WA", "+254 114 583 373  \u00b7  0108 726 411", "#f2f6fc", "600 18.5px "],
+          ["EMAIL", "nzungasamuel@gmail.com", "#f2f6fc", "600 18.5px "],
+          ["WEB", "monte-gg.github.io/SAM-PORTFOLIO", "#5aaaff", "600 18px "],
+          ["LOCATION", "Thika, Kiambu County, Kenya", "#b4bfd0", "500 18px "]
+        ];
+        rows.forEach(function (row, idx) {
+          const ry = 258 + idx * 33;
+          ctx.fillStyle = "#2b8cff";
+          ctx.font = "800 15.5px " + font;
+          ctx.fillText(row[0], 44, ry);
+          ctx.fillStyle = row[2];
+          ctx.font = row[3] + font;
+          ctx.fillText(row[1], 152, ry);
+        });
+
+        ctx.strokeStyle = "#20304a";
+        ctx.lineWidth = 2;
+        rrect(ctx, 1, 1, 698, 398, 22);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawBackCanvas(ctx, ox, oy, scale, qrPathStr) {
+        ctx.save();
+        ctx.translate(ox, oy);
+        ctx.scale(scale, scale);
+
+        rrect(ctx, 0, 0, 700, 400, 22);
+        ctx.clip();
+
+        const bg = ctx.createLinearGradient(0, 0, 700, 400);
+        bg.addColorStop(0, "#080d17");
+        bg.addColorStop(1, "#0d1728");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 700, 400);
+
+        ctx.fillStyle = "#0f1b30";
+        ctx.fillRect(428, 0, 272, 400);
+        ctx.fillStyle = "#2b8cff";
+        ctx.fillRect(0, 390, 700, 10);
+
+        const font = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+        ctx.fillStyle = "#5aaaff";
+        ctx.font = "800 16.5px " + font;
+        ctx.fillText("CORE EXPERTISE", 40, 54);
+
+        const items = [
+          "Food Quality Control & Safety (100%)",
+          "Food Analysis & Product Formulation",
+          "CIP Sanitation & Process Monitoring",
+          "Full-Stack Web Apps & Data Analysis"
+        ];
+        items.forEach(function (item, idx) {
+          const iy = 86 + idx * 30;
+          ctx.fillStyle = "#2b8cff";
+          rrect(ctx, 40, iy - 10, 8, 8, 2);
+          ctx.fill();
+          ctx.fillStyle = "#e6edf8";
+          ctx.font = "600 17px " + font;
+          ctx.fillText(item, 58, iy);
+        });
+
+        ctx.strokeStyle = "#1e2d47";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(40, 204);
+        ctx.lineTo(400, 204);
+        ctx.stroke();
+
+        ctx.fillStyle = "#5aaaff";
+        ctx.font = "800 16px " + font;
+        ctx.fillText("FEATURED PLATFORMS", 40, 234);
+
+        ctx.fillStyle = "#f2f6fc";
+        ctx.font = "700 17.5px " + font;
+        ctx.fillText("Kitui Farm Marketplace", 40, 264);
+        ctx.fillStyle = "#8ea8cc";
+        ctx.font = "500 15.5px " + font;
+        ctx.fillText("monte-gg.github.io/kitui-farm", 40, 285);
+
+        ctx.fillStyle = "#f2f6fc";
+        ctx.font = "700 17.5px " + font;
+        ctx.fillText("Monte Events & Room Wallet", 40, 317);
+        ctx.fillStyle = "#8ea8cc";
+        ctx.font = "500 15.5px " + font;
+        ctx.fillText("monte-gg.github.io/monte-events", 40, 338);
+
+        ctx.fillStyle = "#8693a8";
+        ctx.font = "600 15px " + font;
+        ctx.fillText("GitHub: @Monte-gg  \u00b7  IG: @254_monte", 40, 369);
+
+        // QR pad
+        ctx.fillStyle = "#ffffff";
+        rrect(ctx, 459, 50, 210, 210, 18);
+        ctx.fill();
+
+        if (qrPathStr && typeof Path2D === "function") {
+          ctx.save();
+          ctx.translate(465, 56);
+          ctx.scale(198 / 41, 198 / 41);
+          ctx.fillStyle = "#05070b";
+          ctx.fill(new Path2D(qrPathStr));
+          ctx.restore();
+        }
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#f2f6fc";
+        ctx.font = "800 16.5px " + font;
+        ctx.fillText("SCAN DIGITAL CARD", 564, 294);
+        ctx.fillStyle = "#5aaaff";
+        ctx.font = "600 14px " + font;
+        ctx.fillText("monte-gg.github.io/", 564, 319);
+        ctx.fillText("SAM-PORTFOLIO/card/", 564, 338);
+        ctx.textAlign = "start";
+
+        ctx.strokeStyle = "#20304a";
+        ctx.lineWidth = 2;
+        rrect(ctx, 1, 1, 698, 398, 22);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const dlPngBtn = document.getElementById("dl-png-btn");
+      const dlPngLabel = document.getElementById("dl-png-label");
+      dlPngBtn.addEventListener("click", async function () {
+        const prev = dlPngLabel.textContent;
+        dlPngLabel.textContent = "Preparing HD PNG\u2026";
+        dlPngBtn.disabled = true;
+        try {
+          const imgs = await Promise.all([loadImg("../monte-logo.jpg"), loadImg("../passport-hd.jpg")]);
+          const qrNode = document.getElementById("qr-master-path");
+          const qrD = qrNode ? qrNode.getAttribute("d") : "";
+
+          // Export high-resolution 400 DPI Front & Back Business Card Sheet (1560 x 1860 px)
+          const S = 2; // 700*2 = 1400 x 800 per card (400 DPI at 3.5" x 2.0")
+          const canvas = document.createElement("canvas");
+          canvas.width = 1560;
+          canvas.height = 1860;
+          const ctx = canvas.getContext("2d");
+
+          ctx.fillStyle = "#f1f4f9";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          const font = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+          ctx.fillStyle = "#0a1220";
+          ctx.font = "800 28px " + font;
+          ctx.fillText("NZUNG'A SAMUEL SILA  \u2014  BUSINESS CARD (FRONT & BACK)", 80, 68);
+          ctx.fillStyle = "#6b778b";
+          ctx.font = "600 19px " + font;
+          ctx.fillText("Print size: 3.5 in \u00d7 2.0 in (88.9 mm \u00d7 50.8 mm)  \u00b7  monte-gg.github.io/SAM-PORTFOLIO/card/", 80, 98);
+
+          drawFrontCanvas(ctx, 80, 130, S, imgs[0], imgs[1]);
+          drawBackCanvas(ctx, 80, 980, S, qrD);
+
+          const blob = await new Promise(function (res) { canvas.toBlob(res, "image/png"); });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "Nzunga-Samuel-Sila-Business-Card.png";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          dlPngLabel.textContent = "Downloaded \u2713";
+          setTimeout(function () { dlPngLabel.textContent = prev; }, 1800);
+        } catch (_) {
+          dlPngLabel.textContent = prev;
+        } finally {
+          dlPngBtn.disabled = false;
+        }
+      });
     })();
   </script>
 </body>
