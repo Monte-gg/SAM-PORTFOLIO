@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070b" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Samuel Sila Card" />
+  <meta name="description" content="Digital Business Card & Link-in-Bio for Nzung'a Samuel Sila – Food Scientist & Technologist | Web Developer & Data Analysis." />
+  <meta property="og:title" content="Nzung'a Samuel Sila — Digital Business Card" />
+  <meta property="og:description" content="Food Scientist & Technologist | Web Developer & Data Analysis · Thika, Kenya." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://monte-gg.github.io/SAM-PORTFOLIO/card/" />
+  <meta property="og:image" content="https://monte-gg.github.io/SAM-PORTFOLIO/passport-hd.jpg" />
+  <link rel="canonical" href="https://monte-gg.github.io/SAM-PORTFOLIO/card/" />
+  <link rel="icon" href="../monte-logo.jpg" />
+  <link rel="apple-touch-icon" href="../monte-logo.jpg" />
+  <title>Nzung'a Samuel Sila | Digital Business Card</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #05070b;
+      --bg-glow: rgba(43, 140, 255, .2);
+      --card: #0e131c;
+      --card-elev: #131a27;
+      --card-border: #1b2433;
+      --text: #f2f6fc;
+      --text-soft: #b4bfd0;
+      --muted: #8693a8;
+      --accent: #2b8cff;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(43, 140, 255, .16);
+      --link: #5aaaff;
+      --chip: #17202e;
+      --nav-bg: rgba(14, 19, 28, .86);
+      --line: #1b2433;
+      --shadow: 0 18px 42px rgba(0, 0, 0, .58);
+      --wa: #25d366;
+      --wa-soft: rgba(37, 211, 102, .14);
+    }
+    [data-theme="light"] {
+      --bg: #f1f4f9;
+      --bg-glow: rgba(20, 115, 230, .14);
+      --card: #ffffff;
+      --card-elev: #f7f9fd;
+      --card-border: #e3e8f0;
+      --text: #0a1220;
+      --text-soft: #3d4a5f;
+      --muted: #6b778b;
+      --accent: #1473e6;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(20, 115, 230, .12);
+      --link: #1060c4;
+      --chip: #eaeff7;
+      --nav-bg: rgba(255, 255, 255, .88);
+      --line: #dde3ed;
+      --shadow: 0 16px 36px rgba(20, 40, 80, .12);
+      --wa: #179c49;
+      --wa-soft: rgba(23, 156, 73, .12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, var(--bg-glow), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding:
+        max(12px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(20px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color .25s, color .25s;
+    }
+    a, button { touch-action: manipulation; font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .shell {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ---------- Top utility bar ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--nav-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: auto;
+      font-weight: 800;
+      font-size: .85rem;
+      letter-spacing: .06em;
+      color: var(--text);
+      min-height: 36px;
+      padding-right: 6px;
+    }
+    .brand span { color: var(--accent); }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      background: var(--chip);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: background .2s, color .2s, border-color .2s;
+      flex-shrink: 0;
+    }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .icon-btn:hover, .icon-btn:focus-visible {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    /* ---------- Main business card ---------- */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 24px;
+      padding: 3px;
+      background: linear-gradient(145deg, #2b8cff, #0b3d82);
+      box-shadow: 0 10px 24px rgba(43, 140, 255, .28);
+      flex-shrink: 0;
+    }
+    .avatar-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 21px;
+      overflow: hidden;
+      background: #0b1830;
+      display: grid;
+      place-items: center;
+    }
+    .avatar-fallback {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .avatar-inner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+    .profile-meta { min-width: 0; }
+    .loc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--link);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .03em;
+      margin-bottom: 4px;
+    }
+    .loc-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--wa);
+    }
+    h1 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      line-height: 1.15;
+    }
+    .role {
+      margin-top: 3px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+    .bio {
+      font-size: .83rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* ---------- Primary CTAs (Save VCF + Portfolio) ---------- */
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 9px;
+    }
+    .btn {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: .86rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: filter .2s, background .2s, border-color .2s;
+      text-align: center;
+    }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      box-shadow: 0 8px 20px var(--accent-soft);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary {
+      background: var(--chip);
+      color: var(--text);
+      border-color: var(--card-border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--link); }
+
+    /* ---------- One-tap WhatsApp / Call / Email ---------- */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .qa-btn {
+      min-height: 58px;
+      padding: 9px 6px;
+      border-radius: 14px;
+      background: var(--card-elev);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: .76rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: border-color .2s, background .2s, color .2s;
+    }
+    .qa-btn svg { width: 20px; height: 20px; }
+    .qa-btn:hover, .qa-btn:focus-visible {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--link);
+      outline: none;
+    }
+    .qa-wa {
+      background: var(--wa-soft);
+      border-color: rgba(37, 211, 102, .28);
+    }
+    .qa-wa svg { color: var(--wa); }
+    .qa-wa:hover, .qa-wa:focus-visible {
+      border-color: var(--wa);
+      background: var(--wa-soft);
+      color: var(--text);
+    }
+
+    /* ---------- Section headers ---------- */
+    .sec-label {
+      font-size: .7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: var(--muted);
+      margin-bottom: -4px;
+    }
+
+    /* ---------- Featured Projects / Link-in-bio stack ---------- */
+    .link-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .link-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 54px;
+      padding: 10px 13px;
+      border-radius: 14px;
+      background: var(--card-elev);
+      border: 1px solid var(--card-border);
+      transition: border-color .2s, background .2s;
+    }
+    .link-item:hover, .link-item:focus-visible {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      outline: none;
+    }
+    .link-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--link);
+      font-size: .66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .link-body { min-width: 0; flex: 1; }
+    .link-title {
+      font-size: .86rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .link-sub {
+      font-size: .74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .link-arrow {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: .95rem;
+      flex-shrink: 0;
+    }
+    .link-item:hover .link-arrow { color: var(--link); }
+
+    /* ---------- Social links ---------- */
+    .socials {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+    }
+    .socials a {
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--chip);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: .82rem;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .socials a svg { width: 19px; height: 19px; }
+    .socials a:hover, .socials a:focus-visible {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    /* ---------- Inline QR & direct details strip ---------- */
+    .qr-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--card-elev);
+      border: 1px solid var(--card-border);
+    }
+    .qr-box {
+      width: 84px;
+      height: 84px;
+      border-radius: 11px;
+      background: #ffffff;
+      padding: 3px;
+      border: 1px solid #dde3ed;
+      flex-shrink: 0;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .qr-box svg { width: 100%; height: 100%; display: block; }
+    .qr-info { min-width: 0; flex: 1; }
+    .qr-info strong {
+      display: block;
+      font-size: .83rem;
+      color: var(--text);
+    }
+    .qr-url {
+      display: block;
+      font-size: .71rem;
+      color: var(--link);
+      word-break: break-all;
+      margin-top: 2px;
+    }
+    .qr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .mini-btn {
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--card-border);
+      background: var(--chip);
+      color: var(--text);
+      font-size: .74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mini-btn:hover, .mini-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--link);
+      outline: none;
+    }
+
+    .direct-lines {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 12px;
+      font-size: .73rem;
+      color: var(--muted);
+      text-align: center;
+      padding-top: 2px;
+    }
+    .direct-lines a { color: var(--text-soft); }
+    .direct-lines a:hover { color: var(--link); text-decoration: underline; }
+
+    .foot-note {
+      text-align: center;
+      font-size: .74rem;
+      color: var(--muted);
+      padding: 2px 0 4px;
+    }
+    .foot-note a { color: var(--link); font-weight: 600; }
+
+    /* ---------- Full-screen QR modal ---------- */
+    dialog {
+      margin: auto;
+      width: min(90vw, 340px);
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 22px 20px 18px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .65);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, .72); }
+    .qr-large {
+      width: min(68vw, 240px);
+      height: min(68vw, 240px);
+      margin: 12px auto;
+      padding: 8px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #dde3ed;
+    }
+    .qr-large svg { width: 100%; height: 100%; display: block; }
+    .modal-title { font-size: 1rem; font-weight: 800; }
+    .modal-sub { font-size: .76rem; color: var(--muted); margin-top: 3px; word-break: break-all; }
+    .modal-close-btn {
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    @media (max-width: 360px) {
+      .cta-row { grid-template-columns: 1fr; }
+      .avatar-wrap { width: 68px; height: 68px; }
+      h1 { font-size: 1.12rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="shell">
+    <!-- Top bar -->
+    <header class="topbar">
+      <a href="../" class="brand" title="Open full SAM PORTFOLIO">
+        <img src="../monte-logo.jpg" alt="" class="brand-logo" />
+        SAM<span>.</span>PORTFOLIO
+      </a>
+      <button class="icon-btn" id="qr-open" type="button" aria-label="Show large QR code" title="Show large QR code">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+          <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="share-btn" type="button" aria-label="Share digital card" title="Share or copy card link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch light / dark theme">&#9788;</button>
+    </header>
+
+    <!-- Main Card -->
+    <main class="card">
+      <section class="profile" aria-label="Profile summary">
+        <div class="avatar-wrap">
+          <div class="avatar-inner">
+            <span class="avatar-fallback" aria-hidden="true">NS</span>
+            <img src="../passport-hd.jpg" alt="Nzung'a Samuel Sila" onerror="this.remove()" />
+          </div>
+        </div>
+        <div class="profile-meta">
+          <span class="loc-pill"><span class="loc-dot" aria-hidden="true"></span>Thika, Kenya</span>
+          <h1>Nzung'a Samuel Sila</h1>
+          <p class="role">Food Scientist &amp; Technologist | Web Developer &amp; Data Analysis</p>
+        </div>
+      </section>
+
+      <p class="bio">
+        4th-year B.Sc. Food Science &amp; Technology at the University of Nairobi. Bridging food production, quality control, research &amp; web development to build useful, reliable solutions.
+      </p>
+
+      <!-- Save Contact (.vcf) + Main Portfolio -->
+      <div class="cta-row">
+        <a class="btn btn-primary" href="nzunga-samuel-sila.vcf" download="Nzunga-Samuel-Sila.vcf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M19 8v6M16 11h6"/>
+          </svg>
+          Save Contact (.vcf)
+        </a>
+        <a class="btn btn-secondary" href="../">
+          Full Portfolio &rarr;
+        </a>
+      </div>
+
+      <!-- One-Tap WhatsApp / Call / Email -->
+      <div class="quick-actions" role="group" aria-label="Direct contact actions">
+        <a class="qa-btn qa-wa" href="https://wa.me/254114583373" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.7a12 12 0 0 0 5.7 1.5c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.4ZM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8Zm5.4-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.2-.7.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+        <a class="qa-btn" href="tel:+254114583373">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7A2 2 0 0 1 22 16.9z"/>
+          </svg>
+          <span>Call</span>
+        </a>
+        <a class="qa-btn" href="mailto:nzungasamuel@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+          </svg>
+          <span>Email</span>
+        </a>
+      </div>
+
+      <!-- Featured Projects -->
+      <p class="sec-label">Featured Work &amp; Research</p>
+      <nav class="link-stack" aria-label="Featured projects">
+        <a class="link-item" href="https://monte-gg.github.io/kitui-farm/" target="_blank" rel="noopener noreferrer">
+          <span class="link-badge">Web App</span>
+          <div class="link-body">
+            <div class="link-title">Kitui Farm Platform</div>
+            <div class="link-sub">Farm input sales, wallet &amp; marketplace app</div>
+          </div>
+          <span class="link-arrow" aria-hidden="true">&nearr;</span>
+        </a>
+        <a class="link-item" href="../#projects">
+          <span class="link-badge">Research</span>
+          <div class="link-body">
+            <div class="link-title">Localized Plant-Based Milk Blend</div>
+            <div class="link-sub">Cassava, pumpkin seed, white sapote &amp; amaranth</div>
+          </div>
+          <span class="link-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="link-item" href="../#projects">
+          <span class="link-badge">Study</span>
+          <div class="link-body">
+            <div class="link-title">Ndumboini Food Environment Study</div>
+            <div class="link-sub">Market food availability, supply chains &amp; hygiene</div>
+          </div>
+          <span class="link-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </nav>
+
+      <!-- Social Profiles -->
+      <p class="sec-label">Socials</p>
+      <div class="socials" aria-label="Social profiles">
+        <a href="https://github.com/Monte-gg" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub (@Monte-gg)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/nzung-a-samuel-sila-1494ba27a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">in</a>
+        <a href="https://www.instagram.com/254_monte" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram (@254_monte)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@_monte254" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok (@_monte254)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 0h-3.3v16.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.9a6.3 6.3 0 1 0 5.3 6.2V8a8 8 0 0 0 4.6 1.5V6.2A4.8 4.8 0 0 1 16.6 0Z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@NzungaSamuelSila" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube (@NzungaSamuelSila)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>
+        </a>
+        <a href="../certificates/food-safety-certificate.pdf" target="_blank" rel="noopener noreferrer" aria-label="Food Safety Certificate (100%)" title="Alison Food Safety Certificate (100%)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- QR Code for monte-gg.github.io/SAM-PORTFOLIO/card/ -->
+      <section class="qr-card" aria-label="QR code to share this digital card">
+        <button class="qr-box" id="qr-thumb" type="button" aria-label="Tap to enlarge QR code" title="Tap to enlarge QR code">
+          <svg class="qr-svg" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="QR code for https://monte-gg.github.io/SAM-PORTFOLIO/card/">
+            <rect width="41" height="41" fill="#ffffff"/>
+            <path fill="#05070b" d="M4 4h7v1h-7zM12 4h2v1h-2zM15 4h3v1h-3zM19 4h3v1h-3zM23 4h3v1h-3zM27 4h2v1h-2zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM16 5h2v1h-2zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM15 6h1v1h-1zM20 6h2v1h-2zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h5v1h-5zM18 7h3v1h-3zM23 7h2v1h-2zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM15 8h1v1h-1zM17 8h2v1h-2zM21 8h1v1h-1zM24 8h2v1h-2zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h5v1h-5zM22 9h3v1h-3zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h5v1h-5zM21 11h2v1h-2zM24 11h1v1h-1zM26 11h1v1h-1zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h3v1h-3zM13 12h2v1h-2zM20 12h4v1h-4zM25 12h1v1h-1zM30 12h1v1h-1zM33 12h1v1h-1zM35 12h2v1h-2zM5 13h5v1h-5zM11 13h2v1h-2zM16 13h1v1h-1zM19 13h2v1h-2zM22 13h3v1h-3zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h3v1h-3zM4 14h2v1h-2zM8 14h1v1h-1zM10 14h2v1h-2zM13 14h3v1h-3zM18 14h1v1h-1zM20 14h2v1h-2zM24 14h4v1h-4zM31 14h3v1h-3zM35 14h2v1h-2zM4 15h1v1h-1zM7 15h3v1h-3zM11 15h2v1h-2zM14 15h2v1h-2zM17 15h4v1h-4zM22 15h3v1h-3zM28 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM36 15h1v1h-1zM4 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h2v1h-2zM19 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM33 16h1v1h-1zM35 16h2v1h-2zM5 17h2v1h-2zM8 17h1v1h-1zM14 17h4v1h-4zM20 17h3v1h-3zM28 17h1v1h-1zM30 17h2v1h-2zM33 17h1v1h-1zM35 17h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h5v1h-5zM16 18h1v1h-1zM19 18h3v1h-3zM25 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM34 18h1v1h-1zM5 19h2v1h-2zM9 19h1v1h-1zM13 19h1v1h-1zM15 19h2v1h-2zM20 19h1v1h-1zM22 19h5v1h-5zM28 19h3v1h-3zM32 19h3v1h-3zM5 20h3v1h-3zM9 20h4v1h-4zM14 20h1v1h-1zM16 20h2v1h-2zM19 20h2v1h-2zM23 20h1v1h-1zM25 20h6v1h-6zM32 20h1v1h-1zM9 21h1v1h-1zM15 21h2v1h-2zM18 21h1v1h-1zM21 21h1v1h-1zM24 21h7v1h-7zM32 21h2v1h-2zM35 21h1v1h-1zM5 22h2v1h-2zM10 22h1v1h-1zM12 22h10v1h-10zM24 22h1v1h-1zM26 22h1v1h-1zM28 22h5v1h-5zM34 22h2v1h-2zM4 23h2v1h-2zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM17 23h4v1h-4zM24 23h2v1h-2zM28 23h2v1h-2zM32 23h1v1h-1zM36 23h1v1h-1zM4 24h2v1h-2zM7 24h2v1h-2zM10 24h1v1h-1zM12 24h2v1h-2zM16 24h1v1h-1zM18 24h2v1h-2zM22 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM32 24h4v1h-4zM4 25h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM13 25h1v1h-1zM18 25h2v1h-2zM21 25h2v1h-2zM25 25h1v1h-1zM27 25h1v1h-1zM30 25h1v1h-1zM33 25h2v1h-2zM36 25h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h3v1h-3zM14 26h2v1h-2zM17 26h2v1h-2zM20 26h1v1h-1zM22 26h1v1h-1zM25 26h5v1h-5zM31 26h3v1h-3zM35 26h2v1h-2zM5 27h2v1h-2zM8 27h2v1h-2zM12 27h1v1h-1zM15 27h4v1h-4zM20 27h1v1h-1zM23 27h1v1h-1zM27 27h1v1h-1zM31 27h1v1h-1zM33 27h1v1h-1zM35 27h2v1h-2zM4 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h2v1h-2zM18 28h2v1h-2zM21 28h1v1h-1zM28 28h5v1h-5zM34 28h3v1h-3zM12 29h1v1h-1zM14 29h2v1h-2zM18 29h2v1h-2zM21 29h1v1h-1zM23 29h1v1h-1zM27 29h2v1h-2zM32 29h2v1h-2zM35 29h2v1h-2zM4 30h7v1h-7zM12 30h1v1h-1zM14 30h1v1h-1zM17 30h2v1h-2zM23 30h2v1h-2zM26 30h3v1h-3zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM16 31h2v1h-2zM20 31h1v1h-1zM23 31h6v1h-6zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM13 32h2v1h-2zM16 32h2v1h-2zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM27 32h6v1h-6zM34 32h2v1h-2zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM14 33h3v1h-3zM18 33h1v1h-1zM21 33h5v1h-5zM27 33h2v1h-2zM31 33h1v1h-1zM33 33h1v1h-1zM35 33h2v1h-2zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h1v1h-1zM16 34h1v1h-1zM18 34h1v1h-1zM22 34h2v1h-2zM26 34h2v1h-2zM30 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h2v1h-2zM16 35h1v1h-1zM19 35h5v1h-5zM27 35h3v1h-3zM31 35h2v1h-2zM36 35h1v1h-1zM4 36h7v1h-7zM12 36h11v1h-11zM25 36h1v1h-1zM27 36h1v1h-1zM30 36h1v1h-1zM32 36h1v1h-1z"/>
+          </svg>
+        </button>
+        <div class="qr-info">
+          <strong>Scan Digital Card</strong>
+          <span class="qr-url">monte-gg.github.io/SAM-PORTFOLIO/card/</span>
+          <div class="qr-actions">
+            <button class="mini-btn" id="copy-link" type="button">Copy link</button>
+            <button class="mini-btn" id="enlarge-qr" type="button">Enlarge QR</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Direct lines -->
+      <div class="direct-lines">
+        <a href="tel:+254114583373">+254 114 583 373</a>
+        <span>&middot;</span>
+        <a href="tel:+254108726411">0108 726 411</a>
+        <span>&middot;</span>
+        <a href="mailto:nzungasamuel@gmail.com">nzungasamuel@gmail.com</a>
+        <span>&middot;</span>
+        <a href="mailto:samuelnzunga405@gmail.com">samuelnzunga405@gmail.com</a>
+      </div>
+    </main>
+
+    <footer class="foot-note">
+      &copy; 2026 Nzung'a Samuel Sila &middot; <a href="../">Back to Portfolio</a>
+    </footer>
+  </div>
+
+  <!-- Enlarged QR Modal -->
+  <dialog id="qr-modal" aria-label="Digital Business Card QR Code">
+    <p class="modal-title">Scan to Open Card</p>
+    <p class="modal-sub">https://monte-gg.github.io/SAM-PORTFOLIO/card/</p>
+    <div class="qr-large" id="qr-large-slot"></div>
+    <button class="btn btn-secondary modal-close-btn" id="qr-close" type="button">Close</button>
+  </dialog>
+
+  <script>
+    (function () {
+      const CARD_URL = "https://monte-gg.github.io/SAM-PORTFOLIO/card/";
+
+      // 1. Dark / Light theme (shared with main SAM PORTFOLIO via localStorage "theme")
+      const themeBtn = document.getElementById("theme-toggle");
+      function renderThemeIcon() {
+        const dark = document.documentElement.dataset.theme === "dark";
+        themeBtn.textContent = dark ? "\u2600" : "\u263E";
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", dark ? "#05070b" : "#f1f4f9");
+      }
+      themeBtn.addEventListener("click", function () {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch (_) {}
+        renderThemeIcon();
+      });
+      renderThemeIcon();
+
+      // 2. Copy / Share card link
+      const copyBtn = document.getElementById("copy-link");
+      async function copyUrl() {
+        try {
+          await navigator.clipboard.writeText(CARD_URL);
+          copyBtn.textContent = "Copied \u2713";
+          setTimeout(function () { copyBtn.textContent = "Copy link"; }, 1800);
+        } catch (_) {
+          window.prompt("Copy digital card URL:", CARD_URL);
+        }
+      }
+      copyBtn.addEventListener("click", copyUrl);
+
+      document.getElementById("share-btn").addEventListener("click", async function () {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "Nzung'a Samuel Sila — Digital Business Card",
+              text: "Food Scientist & Technologist | Web Developer & Data Analysis",
+              url: CARD_URL
+            });
+            return;
+          } catch (_) {}
+        }
+        copyUrl();
+      });
+
+      // 3. Full-size QR modal for easy in-person scanning
+      const modal = document.getElementById("qr-modal");
+      const slot = document.getElementById("qr-large-slot");
+      function openQr() {
+        if (!slot.firstChild) {
+          const svg = document.querySelector(".qr-svg");
+          if (svg) slot.appendChild(svg.cloneNode(true));
+        }
+        if (typeof modal.showModal === "function") modal.showModal();
+      }
+      document.getElementById("qr-open").addEventListener("click", openQr);
+      document.getElementById("qr-thumb").addEventListener("click", openQr);
+      document.getElementById("enlarge-qr").addEventListener("click", openQr);
+      document.getElementById("qr-close").addEventListener("click", function () { modal.close(); });
+      modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
+    })();
+  </script>
+</body>
+</html>

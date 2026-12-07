@@ -1,0 +1,19 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Sila;Nzung'a Samuel;;;
+FN:Nzung'a Samuel Sila
+TITLE:Food Scientist & Technologist | Web Developer & Data Analysis
+ORG:University of Nairobi - Food Science & Technology
+TEL;TYPE=CELL,VOICE,PREF:+254114583373
+TEL;TYPE=CELL,VOICE:+254108726411
+EMAIL;TYPE=INTERNET,PREF:nzungasamuel@gmail.com
+EMAIL;TYPE=INTERNET:samuelnzunga405@gmail.com
+ADR;TYPE=HOME:;;Thika;Kiambu County;;Kenya
+URL;TYPE=PREF:https://monte-gg.github.io/SAM-PORTFOLIO/
+URL:https://monte-gg.github.io/SAM-PORTFOLIO/card/
+URL:https://monte-gg.github.io/kitui-farm/
+X-SOCIALPROFILE;TYPE=github:https://github.com/Monte-gg
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/nzung-a-samuel-sila-1494ba27a/
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/254_monte
+NOTE:Food Scientist & Technologist | Web Developer & Data Analysis. Bridging food technology\, quality control and web development to build useful\, reliable solutions.
+END:VCARD

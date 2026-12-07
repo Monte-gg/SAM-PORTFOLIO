@@ -366,11 +366,18 @@ a, button { touch-action: manipulation; }
 /* =========================================================
    MOBILE APP-STYLE BOTTOM NAVIGATION (max-width: 768px only)
    ========================================================= */
-.bottom-nav { display: none; }
+.bottom-nav, .card-quick-btn { display: none; }
 
 @media (max-width: 768px) {
-  /* Minimal top header: logo/name + theme toggle only */
+  /* Minimal top header: logo/name + card action + theme toggle only */
   .nav-toggle, .nav-links, .nav-links.open { display: none !important; }
+  .card-quick-btn {
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--chip); color: var(--text);
+  }
+  .card-quick-btn svg { width: 20px; height: 20px; }
+  .card-quick-btn:hover { background: var(--accent); color: var(--accent-text); text-decoration: none; }
   html { scroll-padding-top: 70px; }
 
   /* Fixed bottom bar */
